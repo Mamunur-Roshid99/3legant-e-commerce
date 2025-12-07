@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #FFFFFF;
+  --secondary: #38cb89;
+  --text-dark: #141718;
+  --text-black: #000000;
+  --text-white: #FFFFFF;
+  --text-gray: #6C7275;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
