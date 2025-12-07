@@ -1,0 +1,61 @@
+import React from "react";
+import { IoSearch } from "react-icons/io5";
+import { VscAccount } from "react-icons/vsc";
+import { FiShoppingBag } from "react-icons/fi";
+import SideMenu from "../components/SideMenu";
+
+const Navbar = () => {
+  return (
+    <div className="py-4 sticky top-0 bg-white z-50">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 lg:px-30">
+        <div className="flex items-center justify-between">
+          {/* logo */}
+          <div>
+            <h1 className="font-bold text-2xl lg:text-3xl">3legant.</h1>
+          </div>
+          {/* links */}
+          <ul className="hidden lg:flex items-center gap-8 font-medium">
+            <li className="cursor-pointer hover:text-(--secondary) duration-300">
+              Home
+            </li>
+            <li className="cursor-pointer hover:text-(--secondary) duration-300">
+              Shop
+            </li>
+            <li className="cursor-pointer hover:text-(--secondary) duration-300">
+              Product
+            </li>
+            <li className="cursor-pointer hover:text-(--secondary) duration-300">
+              Contact Us
+            </li>
+          </ul>
+          {/* icons */}
+          <div className="flex items-center gap-4">
+            {/* search */}
+            <div className="size-6">
+              <IoSearch className="w-full h-full" />
+            </div>
+            {/* account */}
+            <div className="size-6">
+              <VscAccount className="w-full h-full" />
+            </div>
+            {/* Cart */}
+            <div className="flex items-center gap-1">
+              <div className="size-6">
+                <FiShoppingBag className="w-full h-full" />
+              </div>
+              <h1 className="bg-black text-white font-semibold rounded-full size-5 flex items-center justify-center text-xs">
+                2
+              </h1>
+            </div>
+            {/* menu */}
+            <div className="lg:hidden">
+              <SideMenu />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;

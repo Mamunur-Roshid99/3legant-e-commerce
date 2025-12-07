@@ -5,10 +5,14 @@
   --secondary: #38cb89;
   --text-dark: #141718;
   --text-black: #000000;
-  --text-white: #FFFFFF;
+  --text-white: #FEFEFE;
   --text-gray: #6C7275;
+  --star:  #343839;
+  --image-bg: #F3F5F7;
 }
 
 body {
+  background-color: var(--primary);
+  color: var(--text-black);
   font-family: "Inter", sans-serif;
 }
