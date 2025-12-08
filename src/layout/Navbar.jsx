@@ -3,8 +3,10 @@ import { IoSearch } from "react-icons/io5";
 import { VscAccount } from "react-icons/vsc";
 import { FiShoppingBag } from "react-icons/fi";
 import SideMenu from "../components/SideMenu";
+import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
+  const location = useLocation();
   return (
     <div className="py-4 sticky top-0 bg-white z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 md:px-12 lg:px-30">
@@ -15,17 +17,44 @@ const Navbar = () => {
           </div>
           {/* links */}
           <ul className="hidden lg:flex items-center gap-8 font-medium">
-            <li className="cursor-pointer hover:text-(--secondary) duration-300">
-              Home
+            <li
+              className={`cursor-pointer duration-300 ${
+                location.pathname === "/"
+                  ? "text-(--secondary)"
+                  : "hover:text-(--secondary)"
+              }`}
+            >
+              <Link to="/">Home</Link>
             </li>
-            <li className="cursor-pointer hover:text-(--secondary) duration-300">
-              Shop
+
+            <li
+              className={`cursor-pointer duration-300 ${
+                location.pathname === "/shop"
+                  ? "text-(--secondary)"
+                  : "hover:text-(--secondary)"
+              }`}
+            >
+              <Link to="/shop">Shop</Link>
             </li>
-            <li className="cursor-pointer hover:text-(--secondary) duration-300">
-              Product
+
+            <li
+              className={`cursor-pointer duration-300 ${
+                location.pathname === "/product"
+                  ? "text-(--secondary)"
+                  : "hover:text-(--secondary)"
+              }`}
+            >
+              <Link to="/product">Product</Link>
             </li>
-            <li className="cursor-pointer hover:text-(--secondary) duration-300">
-              Contact Us
+
+            <li
+              className={`cursor-pointer duration-300 ${
+                location.pathname === "/contactus"
+                  ? "text-(--secondary)"
+                  : "hover:text-(--secondary)"
+              }`}
+            >
+              <Link to="/contactus">Contact Us</Link>
             </li>
           </ul>
           {/* icons */}
