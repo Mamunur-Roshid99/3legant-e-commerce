@@ -5,6 +5,8 @@ import ShopByCategories from './ShopByCategories'
 import PromotionalBanner from './PromotionalBanner'
 import ShopCollection from './ShopCollection'
 import LatestArticles from './LatestArticles'
+import NewsletterBanner from './NewsletterBanner'
+import InstagramFeed from './InstagramFeed'
 
 const Home = () => {
   return (
@@ -15,6 +17,8 @@ const Home = () => {
       <PromotionalBanner />
       <ShopCollection />
       <LatestArticles />
+      <NewsletterBanner />
+      <InstagramFeed />
     </div>
   )
 }

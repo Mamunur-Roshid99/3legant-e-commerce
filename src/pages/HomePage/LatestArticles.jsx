@@ -42,7 +42,7 @@ const LatestArticles = () => {
             {articles.map((article) => (
               <div
                 key={article.id}
-                className="flex flex-col cursor-pointer group"
+                className="flex flex-col group"
               >
                 {/* Image */}
                 <div className="bg-white mb-4 overflow-hidden">
@@ -70,3 +70,4 @@ const LatestArticles = () => {
 };
 
 export default LatestArticles;
+

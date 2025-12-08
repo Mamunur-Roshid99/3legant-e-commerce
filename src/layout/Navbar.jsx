@@ -6,7 +6,7 @@ import SideMenu from "../components/SideMenu";
 
 const Navbar = () => {
   return (
-    <div className="py-4 sticky top-0 bg-white z-50">
+    <div className="py-4 sticky top-0 bg-white z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 md:px-12 lg:px-30">
         <div className="flex items-center justify-between">
           {/* logo */}

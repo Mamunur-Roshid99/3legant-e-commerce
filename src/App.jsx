@@ -3,6 +3,7 @@ import "./App.css";
 import TopNavBar from "./layout/TopNavBar";
 import Home from "./pages/HomePage/Home";
 import Navbar from "./layout/Navbar";
+import Footer from "./layout/Footer";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }
