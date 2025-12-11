@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FiFilter } from "react-icons/fi";
 import { HiViewGrid } from "react-icons/hi";
 import { FaChevronDown } from "react-icons/fa";
@@ -7,6 +8,7 @@ import { CiGrid2V } from "react-icons/ci";
 import { CiGrid2H } from "react-icons/ci";
 import { FaStar } from "react-icons/fa";
 import { MdCheckBoxOutlineBlank, MdCheckBox } from "react-icons/md";
+import { useCart } from "../../context/CartContext";
 
 const featured = [
   {
@@ -46,6 +48,8 @@ const featured = [
 const Products = () => {
   const [active, setActive] = useState(0);
   const [checkedItems, setCheckedItems] = useState({});
+  const navigate = useNavigate();
+  const { addItem } = useCart();
 
   const baseClass = "border border-(--border) p-1 transition";
 
@@ -77,6 +81,35 @@ const Products = () => {
     { label: "$300.00 - 399.99", value: "300-399" },
     { label: "$400.00+", value: "400+" },
   ];
+
+  const getDisplayPrice = (item) => {
+    if (item.discountPercent) {
+      const originalPrice = parseFloat(item.price.replace("$", ""));
+      const discount = parseFloat(item.discountPercent.replace(/[%-]/g, ""));
+      const discountedPrice = originalPrice * (1 - discount / 100);
+      return {
+        price: `$${discountedPrice.toFixed(2)}`,
+        oldPrice: item.price,
+      };
+    }
+    return { price: item.price, oldPrice: null };
+  };
+
+  const handleCardClick = (item) => {
+    const priceInfo = getDisplayPrice(item);
+    navigate("/product", { state: { ...item, ...priceInfo } });
+  };
+
+  const addToCart = (item) => {
+    const priceInfo = getDisplayPrice(item);
+    const itemWithPrice = { ...item, ...priceInfo };
+    addItem({
+      ...itemWithPrice,
+      color: item.color || "Color: Black",
+      size: item.size || "Size: 9",
+    });
+    // stay on the page after adding to cart
+  };
 
   return (
     <div className="py-12">
@@ -216,7 +249,10 @@ const Products = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
               {featured.map((items, idx) => (
                 <div key={idx}>
-                  <div className="relative group cursor-pointer">
+                  <div
+                    className="relative group cursor-pointer"
+                    onClick={() => handleCardClick(items)}
+                  >
                     {/* image */}
                     <div className="bg-(--image-bg) p-5 flex items-center justify-center mb-3 relative overflow-hidden">
                       <img
@@ -230,7 +266,7 @@ const Products = () => {
                           className="bg-(--text-dark) text-white font-semibold w-full rounded-md transition-opacity py-2 mx-10 cursor-pointer"
                           onClick={(e) => {
                             e.stopPropagation();
-                            console.log("Add to cart:", items);
+                            addToCart(items);
                           }}
                         >
                           Add to cart

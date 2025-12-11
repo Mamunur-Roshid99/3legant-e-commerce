@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { Box, Drawer } from "@mui/material";
 import { IoIosMenu } from "react-icons/io";
 import { IoCloseSharp } from "react-icons/io5";
+import { Link, useLocation } from "react-router-dom";
 
 export default function SideMenu() {
   const [open, setOpen] = useState(false);
-
+  const location = useLocation();
+  
   const toggleDrawer = (open) => (event) => {
     if (
       event.type === "keydown" &&
@@ -28,23 +30,50 @@ export default function SideMenu() {
     >
       <div className="flex items-center justify-between mb-5">
         <h1 className="font-bold text-3xl text-(--secondary)">3legant.</h1>
-        <button onClick={toggleDrawer(false)} className="cursor-pointer hover:opacity-70 transition-opacity">
+        <button
+          onClick={toggleDrawer(false)}
+          className="cursor-pointer hover:opacity-70 transition-opacity"
+        >
           <IoCloseSharp className="text-3xl" />
         </button>
       </div>
       {/* links */}
-      <ul className="flex flex-col items-start gap-8 font-medium">
-        <li className="cursor-pointer hover:text-(--secondary) duration-300">
-          Home
+      <ul className="hidden lg:flex items-center gap-8 font-medium">
+        <li
+          className={`cursor-pointer duration-300 ${
+            location.pathname === "/"
+              ? "text-(--secondary)"
+              : "hover:text-(--secondary)"
+          }`}
+        >
+          <Link to="/">Home</Link>
         </li>
-        <li className="cursor-pointer hover:text-(--secondary) duration-300">
-          Shop
+        <li
+          className={`cursor-pointer duration-300 ${
+            location.pathname === "/shop"
+              ? "text-(--secondary)"
+              : "hover:text-(--secondary)"
+          }`}
+        >
+          <Link to="/shop">Shop</Link>
         </li>
-        <li className="cursor-pointer hover:text-(--secondary) duration-300">
-          Product
+        <li
+          className={`cursor-pointer duration-300 ${
+            location.pathname === "/product"
+              ? "text-(--secondary)"
+              : "hover:text-(--secondary)"
+          }`}
+        >
+          <Link to="/product">Product</Link>
         </li>
-        <li className="cursor-pointer hover:text-(--secondary) duration-300">
-          Contact Us
+        <li
+          className={`cursor-pointer duration-300 ${
+            location.pathname === "/contactus"
+              ? "text-(--secondary)"
+              : "hover:text-(--secondary)"
+          }`}
+        >
+          <Link to="/contactus">Contact Us</Link>
         </li>
       </ul>
     </Box>

@@ -4,6 +4,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "../../context/CartContext";
 
 const featured = [
   {
@@ -41,6 +43,8 @@ const featured = [
 ];
 
 const Featured = () => {
+  const navigate = useNavigate();
+  const { addItem } = useCart();
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [swiper, setSwiper] = React.useState(null);
   const [slidesPerGroup, setSlidesPerGroup] = React.useState(1);
@@ -77,6 +81,34 @@ const Featured = () => {
       const slideIndex = groupIndex * slidesPerGroup;
       swiper.slideTo(slideIndex);
     }
+  };
+
+  const getDisplayPrice = (item) => {
+    if (item.discountPercent) {
+      const originalPrice = parseFloat(item.price.replace("$", ""));
+      const discount = parseFloat(item.discountPercent.replace(/[%-]/g, ""));
+      const discountedPrice = originalPrice * (1 - discount / 100);
+      return {
+        price: `$${discountedPrice.toFixed(2)}`,
+        oldPrice: item.price,
+      };
+    }
+    return { price: item.price, oldPrice: null };
+  };
+
+  const goToProduct = (item) => {
+    const priceInfo = getDisplayPrice(item);
+    navigate("/product", { state: { ...item, ...priceInfo } });
+  };
+
+  const addToCart = (item) => {
+    const priceInfo = getDisplayPrice(item);
+    addItem({
+      ...item,
+      ...priceInfo,
+      color: item.color || "Color: Black",
+      size: item.size || "Size: 9",
+    });
   };
 
   return (
@@ -135,8 +167,9 @@ const Featured = () => {
           >
             {featured.map((items, idx) => (
               <SwiperSlide key={idx}>
-                <div 
+                <div
                   className="relative group cursor-pointer"
+                  onClick={() => goToProduct(items)}
                 >
                   {/* image */}
                   <div className="bg-(--image-bg) p-5 flex items-center justify-center mb-3 relative overflow-hidden">
@@ -151,8 +184,7 @@ const Featured = () => {
                         className="bg-(--text-dark) text-white font-semibold w-full rounded-md transition-opacity py-3 mx-10 cursor-pointer"
                         onClick={(e) => {
                           e.stopPropagation();
-                          // Handle add to cart
-                          console.log("Add to cart:", items);
+                          addToCart(items);
                         }}
                       >
                         Add to cart
