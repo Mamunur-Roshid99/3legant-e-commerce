@@ -38,7 +38,7 @@ export default function SideMenu() {
         </button>
       </div>
       {/* links */}
-      <ul className="hidden lg:flex items-center gap-8 font-medium">
+      <ul className="flex flex-col items-center gap-8 font-medium">
         <li
           className={`cursor-pointer duration-300 ${
             location.pathname === "/"

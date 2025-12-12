@@ -1,10 +1,21 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { MdOutlineNavigateNext } from "react-icons/md";
+import { FaStar } from "react-icons/fa";
+import { FaRegHeart } from "react-icons/fa";
 
 const Product = () => {
   const location = useLocation();
   const { addItem } = useCart();
+  useEffect(() => {
+    setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }, 100);
+  }, []);
 
   const getInitialProduct = () => {
     if (location.state) {
@@ -27,11 +38,9 @@ const Product = () => {
 
   const galleryImages =
     productData?.galleryImages ||
-    (productData?.image ? [productData.image] : [
-      "./images/1.png",
-      "./images/2.jpg",
-      "./images/3.png",
-    ]);
+    (productData?.image
+      ? [productData.image]
+      : ["./images/1.png", "./images/2.jpg", "./images/3.png"]);
   const colors = [
     { name: "Black", swatch: "#141718" },
     { name: "Gray", swatch: "#6C7275" },
@@ -44,24 +53,21 @@ const Product = () => {
       avatar: "./images/18.jpg",
       date: "01/01/2023",
       title: "Highly recommended",
-      body:
-        "I bought it 3 weeks ago and now come back just to say “Awesome Product”. I really enjoy it. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.",
+      body: "I bought it 3 weeks ago and now come back just to say “Awesome Product”. I really enjoy it. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.",
     },
     {
       name: "Nicolas Jensen",
       avatar: "./images/19.jpg",
       date: "01/01/2023",
       title: "Best in this price",
-      body:
-        "I bought it 3 weeks ago and now come back just to say “Awesome Product”. I really enjoy it. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.",
+      body: "I bought it 3 weeks ago and now come back just to say “Awesome Product”. I really enjoy it. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.",
     },
     {
       name: "Michele Jensen",
       avatar: "./images/20.jpg",
       date: "01/01/2023",
       title: "Value for money",
-      body:
-        "I bought it 3 weeks ago and now come back just to say “Awesome Product”. I really enjoy it. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.",
+      body: "I bought it 3 weeks ago and now come back just to say “Awesome Product”. I really enjoy it. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.",
     },
   ];
 
@@ -167,7 +173,7 @@ const Product = () => {
         </div>
 
         <div className="flex justify-center">
-          <button className="border border-(--text-dark) text-(--text-dark) px-6 py-3 rounded-md font-semibold hover:bg-(--text-dark) hover:text-white transition-colors">
+          <button className="border border-(--text-dark) text-(--text-dark) px-8 py-3 rounded-full font-medium cursor-pointer hover:bg-(--text-dark) hover:text-white transition-colors">
             Load more
           </button>
         </div>
@@ -177,18 +183,26 @@ const Product = () => {
 
   return (
     <div className="bg-(--primary)">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-10">
-        <p className="text-sm text-(--text-gray)">Home / Product</p>
+      <div className="max-w-7xl mx-auto px-4 md:px-12 lg:px-24 py-8 space-y-10">
+        <div className="flex items-center gap-2 text-sm font-medium mb-7">
+          <h1 className="text-(--text-gray)">Home</h1>
+          <MdOutlineNavigateNext />
+          <h1 className="text-(--text-gray)">Shop</h1>
+          <MdOutlineNavigateNext />
+          <h1 className="cursor-pointer">Product</h1>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-10 items-start">
           {/* Gallery */}
           <div className="space-y-4">
             <div className="relative bg-(--image-bg) rounded-lg p-6 flex items-center justify-center">
-              <span className="absolute top-4 left-4 flex items-center gap-2 text-xs font-semibold">
-                <span className="bg-(--secondary) text-white px-2 py-1 rounded">
+              <span className="absolute top-4 left-4 flex flex-col items-center gap-2 text-xs font-bold">
+                <span className="bg-white text-black px-2 py-1 rounded">
                   NEW
                 </span>
-                <span className="text-(--secondary)">-50%</span>
+                <span className="bg-(--secondary) px-2 py-1 rounded text-white">
+                  -50%
+                </span>
               </span>
               <img
                 src={selectedImage}
@@ -202,10 +216,8 @@ const Product = () => {
                   type="button"
                   key={idx}
                   onClick={() => setSelectedImage(src)}
-                  className={`bg-(--image-bg) rounded-lg p-3 flex items-center justify-center transition-all border ${
-                    selectedImage === src
-                      ? "border-(--text-dark) ring-2 ring-(--text-dark)"
-                      : "border-transparent hover:ring-2 hover:ring-(--text-black)"
+                  className={`bg-(--image-bg) rounded-lg p-3 flex items-center justify-center transition-all ${
+                    selectedImage === src ? "" : ""
                   }`}
                 >
                   <img
@@ -219,17 +231,15 @@ const Product = () => {
           </div>
 
           {/* Details */}
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs tracking-wide text-(--text-gray) uppercase">
-                <span>{productData?.category || "Footwear"}</span>
-                <span className="text-(--secondary)">
-                  {productData?.stock || "In stock"}
-                </span>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-(--star)">
-                <span className="text-lg">★★★★★</span>
-                <span>4.8 Star Rating</span>
+          <div className="space-y-5">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-sm text-(--text-dark)">
+                <div className="flex items-center gap-1 text-(--star) text-sm">
+                  {[...Array(5)].map((_, i) => (
+                    <FaStar key={i} />
+                  ))}
+                </div>
+                <span className="text-xs">4.8 Star Rating</span>
               </div>
               <h1 className="text-3xl md:text-4xl font-semibold text-(--text-dark)">
                 {productData?.title || "Footwear"}
@@ -237,26 +247,23 @@ const Product = () => {
               <p className="text-(--text-gray) text-sm leading-relaxed">
                 Buy and sell sneakers near you. Find new and rare sneakers and
                 fast delivery. Carefully handcrafted from genuine Italian
-                leather.{" "}
-                <span className="underline text-(--text-dark)">
-                  Why we love it?
-                </span>
+                leather.
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="text-2xl font-semibold text-(--text-dark)">
+            <div className="flex items-center gap-3 font-semibold">
+              <span className="text-2xl lg:text-3xl text-(--text-dark)">
                 {productData?.price || "$198.00"}
               </span>
               {productData?.oldPrice && (
-                <span className="text-(--text-gray) line-through">
+                <span className="text-(--text-gray) line-through lg:text-lg">
                   {productData.oldPrice}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-4">
-              <span className="text-sm text-(--text-gray)">Offer ends in:</span>
+            <div className="flex flex-col gap-2 border-y border-y-[#E8ECEF] py-4">
+              <span className="text-sm text-[#343839]">Offer ends in:</span>
               <div className="flex items-center gap-2 text-xs font-semibold">
                 {[
                   { label: "Days", value: "02" },
@@ -266,10 +273,10 @@ const Product = () => {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="w-14 border border-(--border) rounded-md py-2 text-center text-(--text-dark)"
+                    className="w-18 py-2 text-center text-(--text-dark) bg-(--image-bg)"
                   >
-                    <div>{item.value}</div>
-                    <div className="text-(--text-gray) text-[11px]">
+                    <div className="text-lg">{item.value}</div>
+                    <div className="text-(--text-gray) text-xs">
                       {item.label}
                     </div>
                   </div>
@@ -278,22 +285,16 @@ const Product = () => {
             </div>
 
             <div className="space-y-2 text-sm">
-              <div className="text-(--text-gray)">Delivery</div>
-              <div className="flex items-center gap-2 text-(--text-dark)">
-                <span className="font-semibold">
-                  {productData?.deliveryLabel || '17" US 22" 50"'}
-                </span>
-                <span className="text-(--text-gray)">
-                  {productData?.deliveryNote || "Free delivery"}
-                </span>
+              <div className="text-(--text-gray) font-semibold">
+                Measurements
               </div>
-              <div className="text-(--text-gray)">
-                Choose your color and size below
-              </div>
+              <p className="text-lg">17 1/2x20 5/8 "</p>
             </div>
 
-            <div className="space-y-4">
-              <div className="text-sm text-(--text-dark)">Colors</div>
+            <div className="space-y-2">
+              <div className="text-(--text-gray) font-semibold">
+                Choose Color
+              </div>
               <div className="flex items-center gap-3">
                 {colors.map((color) => (
                   <button
@@ -310,25 +311,8 @@ const Product = () => {
               </div>
             </div>
 
-            <div className="space-y-3">
-              <div className="flex items-center gap-4 text-sm text-(--text-dark)">
-                <span>Choose size</span>
-                <span className="text-(--text-gray) font-semibold">Size guide</span>
-              </div>
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                {sizes.map((size) => (
-                  <button
-                    key={size}
-                    className="border border-(--border) rounded-md py-2 text-sm font-medium text-(--text-dark) hover:border-(--text-dark) transition-colors"
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex items-center justify-between border border-(--border) rounded-md px-4 py-3 text-sm font-medium">
+            <div className="flex items-center justify-between gap-4 w-full">
+              <div className="flex items-center justify-between bg-(--image-bg) rounded-md px-4 py-3 text-sm font-medium w-[30%] lg:text-base">
                 <button
                   className="text-(--text-gray)"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -343,46 +327,55 @@ const Product = () => {
                   +
                 </button>
               </div>
-              <button className="border border-(--text-dark) text-(--text-dark) rounded-md px-6 py-3 font-semibold hover:bg-(--text-dark) hover:text-white transition-colors">
+              <button
+                className="border border-(--text-dark) text-(--text-dark) rounded-md px-6 py-3 font-semibold w-[70%] text-sm flex items-center justify-center gap-3 cursor-pointer lg:text-base
+              "
+              >
+                <FaRegHeart />
                 Wishlist
               </button>
             </div>
 
             <button
-              className="w-full bg-(--text-dark) text-white rounded-md py-3 font-semibold hover:opacity-90 transition-opacity"
+              className="w-full bg-(--text-dark) text-white rounded-md py-3 font-medium hover:opacity-90 transition-opacity cursor-pointer"
               onClick={addToCart}
             >
               Add to Cart
             </button>
 
-            <div className="text-sm text-(--text-gray) space-y-1">
-              <p>Stock availability: Only 27 left!</p>
-              <p>Delivery: Free standard shipping on orders over $199.</p>
-              <p>Return: 30 days easy return.</p>
+            <div className="text-xs space-y-2 border-t border-t-(--border) pt-3">
+              <div className="grid grid-cols-2 w-70">
+                <h1 className="text-(--text-gray)">SKU</h1>
+                <p className="text-(--text-dark)">1117</p>
+              </div>
+              <div className="grid grid-cols-2 w-70">
+                <h1 className="text-(--text-gray)">CATEGORY</h1>
+                <p className="text-(--text-dark)">Living Room, Bedroom</p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Reviews */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-10 border-b border-(--border) pb-4">
-              {["Additional Info", "Description", "Reviews"].map((tab) => (
-                <button
-                  key={tab}
-                  className={`text-sm font-medium pb-2 transition-colors ${
-                    activeTab === tab
-                      ? "text-(--text-dark) border-b-2 border-(--text-dark)"
-                      : "text-(--text-gray)"
-                  }`}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-
-            <div>{tabContent[activeTab]}</div>
+        <div className="space-y-6">
+          <div className="flex items-center gap-10 border-b border-(--border)">
+            {["Additional Info", "Description", "Reviews"].map((tab) => (
+              <button
+                key={tab}
+                className={`text-sm font-medium pb-2 transition-colors cursor-pointer ${
+                  activeTab === tab
+                    ? "text-(--text-dark) border-b border-(--text-dark)"
+                    : "text-(--text-gray)"
+                }`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
+
+          <div>{tabContent[activeTab]}</div>
+        </div>
       </div>
     </div>
   );

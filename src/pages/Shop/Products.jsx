@@ -16,6 +16,8 @@ const featured = [
     title: "Shark - Men's cabretta white golf glove",
     price: "$19.00",
     badge: "HOT",
+    priceValue: 19,
+    category: "Glove Clubs",
   },
   {
     image: "./images/2.jpg",
@@ -23,12 +25,16 @@ const featured = [
     price: "$44.00",
     discountPercent: "-50%",
     badge: "HOT",
+    priceValue: 44,
+    category: "Golf Polo Shirt",
   },
   {
     image: "./images/3.png",
     title: "Shark - Men's cabretta white golf glove",
     price: "$19.00",
     badge: "HOT",
+    priceValue: 19,
+    category: "Glove Clubs",
   },
   {
     image: "./images/4.png",
@@ -36,18 +42,23 @@ const featured = [
     price: "$24.00",
     discountPercent: "-50%",
     badge: "HOT",
+    priceValue: 24,
+    category: "Golf Polo Shirt",
   },
   {
     image: "./images/5.png",
     title: "Shark - Men's cabretta white golf glove",
     price: "$19.00",
     badge: "HOT",
+    priceValue: 19,
+    category: "Glove Clubs",
   },
 ];
 
 const Products = () => {
   const [active, setActive] = useState(0);
   const [checkedItems, setCheckedItems] = useState({});
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const navigate = useNavigate();
   const { addItem } = useCart();
 
@@ -64,13 +75,13 @@ const Products = () => {
   };
 
   const categories = [
-    "Golf Polo Shirt",
-    "Footwear",
-    "Glove Snow",
-    "Glove Clubs",
-    "Golf Balls",
-    "Glove Clubs",
-    "Glove Clubs",
+    { label: "All Categories", value: "all" },
+    ...Array.from(new Set(featured.map((item) => item.category || "Other")))
+      .filter(Boolean)
+      .map((cat) => ({
+        label: cat,
+        value: cat.toLowerCase(),
+      })),
   ];
 
   const priceRanges = [
@@ -95,6 +106,16 @@ const Products = () => {
     return { price: item.price, oldPrice: null };
   };
 
+  const matchesPriceRange = (price, ranges) => {
+    if (ranges.length === 0 || ranges.includes("all")) return true;
+
+    return ranges.some((range) => {
+      if (range === "400+") return price >= 400;
+      const [min, max] = range.split("-").map(Number);
+      return price >= min && price <= max;
+    });
+  };
+
   const handleCardClick = (item) => {
     const priceInfo = getDisplayPrice(item);
     navigate("/product", { state: { ...item, ...priceInfo } });
@@ -110,6 +131,22 @@ const Products = () => {
     });
     // stay on the page after adding to cart
   };
+
+  const activePriceFilters = Object.keys(checkedItems).filter(
+    (key) => checkedItems[key]
+  );
+
+  const filteredProducts = featured.filter((item) => {
+    const categoryMatch =
+      selectedCategory === "all" ||
+      (item.category || "").toLowerCase() === selectedCategory;
+    const priceMatch = matchesPriceRange(
+      item.priceValue || parseFloat(item.price.replace("$", "")),
+      activePriceFilters
+    );
+
+    return categoryMatch && priceMatch;
+  });
 
   return (
     <div className="py-12">
@@ -127,8 +164,15 @@ const Products = () => {
               <div className="space-y-2">
                 {categories.map((categorie, idx) => (
                   <div key={idx}>
-                    <button className="text-[#23262FCC] text-sm cursor-pointer duration-300 hover:text-(--secondary)">
-                      {categorie}
+                    <button
+                      className={`text-sm cursor-pointer duration-300 hover:text-(--secondary) ${
+                        selectedCategory === categorie.value
+                          ? "text-(--secondary) font-semibold"
+                          : "text-[#23262FCC]"
+                      }`}
+                      onClick={() => setSelectedCategory(categorie.value)}
+                    >
+                      {categorie.label}
                     </button>
                   </div>
                 ))}
@@ -247,7 +291,7 @@ const Products = () => {
             </div>
             {/* bottom */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
-              {featured.map((items, idx) => (
+              {filteredProducts.map((items, idx) => (
                 <div key={idx}>
                   <div
                     className="relative group cursor-pointer"
